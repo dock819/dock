@@ -1,4 +1,4 @@
-# webcam-cctv
+# dock
 
 A macOS tool that takes **a webcam photo at set times each day** (default 08:00 and 23:00) and uploads it
 to **Oracle Cloud (OCI) Object Storage**. Nothing is kept on the Mac. It runs from
@@ -15,7 +15,7 @@ to **Oracle Cloud (OCI) Object Storage**. Nothing is kept on the Mac. It runs fr
 - **Self-update:** before each capture it runs `git fetch` and fast-forwards to the
   newest commit, then restarts with the new code. If it is offline or the update
   fails, it keeps the current version and carries on.
-- Secrets live outside the repo, in `~/.config/webcam-cctv/config.env`.
+- Secrets live outside the repo, in `~/.config/dock/config.env`.
 
 ## Requirements
 
@@ -27,11 +27,11 @@ to **Oracle Cloud (OCI) Object Storage**. Nothing is kept on the Mac. It runs fr
 ## Install
 
 ```bash
-git clone https://github.com/dock819/webcam-cctv.git ~/webcam-cctv
-cd ~/webcam-cctv
+git clone https://github.com/dock819/dock.git ~/dock
+cd ~/dock
 ./install.sh                  # daily at 08:00 and 23:00 (default)
 # ./install.sh 23:00          # or choose your own times: ./install.sh 07:30 12:00 22:00
-nano ~/.config/webcam-cctv/config.env   # set PAR_URL=...
+nano ~/.config/dock/config.env   # set PAR_URL=...
 ```
 
 Install with `git clone`, not a zip download, so that self-update works.
@@ -39,14 +39,14 @@ Install with `git clone`, not a zip download, so that self-update works.
 Run it once by hand. The first run makes macOS ask for camera permission:
 
 ```bash
-~/webcam-cctv/bin/webcam_shot.sh
-tail ~/Library/Logs/webcam-cctv.log
+~/dock/bin/webcam_shot.sh
+tail ~/Library/Logs/dock.log
 ```
 
 ## Configuration
 
 Settings are read from environment variables first, then from
-`~/.config/webcam-cctv/config.env`:
+`~/.config/dock/config.env`:
 
 | Variable      | Meaning                                                    | Default |
 |---------------|------------------------------------------------------------|---------|
@@ -85,7 +85,7 @@ tests/test_sleep_capture.sh 4
 
 This creates a temporary launchd job a few minutes ahead and schedules a one-time
 wake with `pmset`, which asks for your password. Then it puts the Mac to sleep. Afterwards, check
-`~/Library/Logs/webcam-cctv-TEST.log`.
+`~/Library/Logs/dock-TEST.log`.
 
 ## Example log
 

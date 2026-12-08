@@ -1,7 +1,7 @@
 #!/bin/bash
-LABEL="com.$(whoami).webcam-cctv"
+LABEL="com.$(whoami).dock"
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 launchctl unload "$PLIST" 2>/dev/null || true
 rm -f "$PLIST"
 echo "Removed $LABEL."
-echo "To also delete settings: rm -rf ~/.config/webcam-cctv"
+echo "To also delete settings: rm -rf ~/.config/dock"

@@ -15,10 +15,10 @@ RUN_AT="${TIMES[*]}"
 
 REPO="$(cd "$(dirname "$0")" && pwd)"
 SHOT="$REPO/bin/webcam_shot.sh"
-CONF_DIR="$HOME/.config/webcam-cctv"
+CONF_DIR="$HOME/.config/dock"
 CONF="$CONF_DIR/config.env"
-LOG="$HOME/Library/Logs/webcam-cctv.log"
-LABEL="com.$(whoami).webcam-cctv"
+LOG="$HOME/Library/Logs/dock.log"
+LABEL="com.$(whoami).dock"
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 
 chmod +x "$SHOT" "$REPO"/tests/*.sh "$REPO"/uninstall.sh 2>/dev/null || true

@@ -1,7 +1,7 @@
 #!/bin/bash
 SCRIPT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SOURCE[0]}")"
 REPO="$(cd "$(dirname "$SCRIPT")/.." && pwd)"
-CONF="${WEBCAM_CCTV_CONFIG:-$HOME/.config/webcam-cctv/config.env}"
+CONF="${DOCK_CONFIG:-$HOME/.config/dock/config.env}"
 
 log() { echo "$(date '+%F %T') $*"; }
 
@@ -52,10 +52,10 @@ case "$1" in
   *) CAMERA="$1" ;;
 esac
 
-if [ "$AUTO_UPDATE" = "1" ] && [ -z "$WEBCAM_CCTV_UPDATED" ]; then
+if [ "$AUTO_UPDATE" = "1" ] && [ -z "$DOCK_UPDATED" ]; then
   self_update
   if [ $? -eq 0 ]; then
-    export WEBCAM_CCTV_UPDATED=1
+    export DOCK_UPDATED=1
     exec /bin/bash "$SCRIPT" "$@"
   fi
 fi

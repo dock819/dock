@@ -4,10 +4,10 @@ MIN="${1:-4}"
 [ "$MIN" -ge 2 ] 2>/dev/null || { echo "Use at least 2 minutes: $0 4"; exit 1; }
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
-LABEL="com.$(whoami).webcam-cctv-TEST"
+LABEL="com.$(whoami).dock-TEST"
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 SHOT="$REPO/bin/webcam_shot.sh"
-LOG="$HOME/Library/Logs/webcam-cctv-TEST.log"
+LOG="$HOME/Library/Logs/dock-TEST.log"
 
 FIRE_H=$(date -v+${MIN}M '+%H')
 FIRE_M=$(date -v+${MIN}M '+%M')
