@@ -9,10 +9,10 @@ PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 SHOT="$REPO/bin/webcam_shot.sh"
 LOG="$HOME/Library/Logs/dock-TEST.log"
 
-FIRE_H=$(date -v+${MIN}M '+%H')
-FIRE_M=$(date -v+${MIN}M '+%M')
+FIRE_EPOCH=$(( ($(date '+%s') / 60 + MIN) * 60 ))
+FIRE_H=$(date -r "$FIRE_EPOCH" '+%H')
+FIRE_M=$(date -r "$FIRE_EPOCH" '+%M')
 FIRE_CLK="$FIRE_H:$FIRE_M:00"
-FIRE_EPOCH=$(date -j -f '%H:%M:%S' "$FIRE_CLK" '+%s')
 WAKE_CLK=$(date -r $((FIRE_EPOCH - 20)) '+%m/%d/%y %H:%M:%S')
 
 : > "$LOG"
@@ -29,6 +29,7 @@ cat > "$PLIST" <<PLISTEOF
   <dict>
     <key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
     <key>AUTO_UPDATE</key><string>0</string>
+    <key>RUN_AT</key><string>$FIRE_H:$FIRE_M</string>
   </dict>
   <key>StartCalendarInterval</key>
   <dict><key>Hour</key><integer>$FIRE_H</integer><key>Minute</key><integer>$FIRE_M</integer></dict>

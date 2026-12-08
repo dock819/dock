@@ -103,7 +103,7 @@ tmpdir="$(mktemp -d -t webcam)"
 trap 'rm -rf "$tmpdir"' EXIT
 tmp="$tmpdir/shot.png"
 
-captured=""
+captured=""; tried=""
 for size in "$RESOLUTION" 1920x1080 1280x720; do
   case " $tried " in *" $size "*) continue ;; esac
   tried="$tried $size"
