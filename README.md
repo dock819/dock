@@ -27,7 +27,7 @@ to **Oracle Cloud (OCI) Object Storage**. Nothing is kept on the Mac. It runs fr
 ## Install
 
 ```bash
-git clone https://github.com/chingchiehwang/webcam-cctv.git ~/webcam-cctv
+git clone https://github.com/dock819/webcam-cctv.git ~/webcam-cctv
 cd ~/webcam-cctv
 ./install.sh                  # daily at 08:00 and 23:00 (default)
 # ./install.sh 23:00          # or choose your own times: ./install.sh 07:30 12:00 22:00
