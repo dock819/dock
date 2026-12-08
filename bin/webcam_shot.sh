@@ -74,17 +74,19 @@ if ioreg -r -k AppleClamshellState -d 1 | grep -q '"AppleClamshellState" = Yes';
   exit 0
 fi
 
-if [ -n "$RUN_AT" ]; then
-  now=$(date '+%s'); on_time=0
-  for t in ${RUN_AT//,/ }; do
-    sched=$(date -j -f '%H:%M:%S' "$t:00" '+%s' 2>/dev/null) || continue
-    late=$(( now - sched ))
-    if [ "$late" -ge 0 ] && [ "$late" -le 900 ]; then on_time=1; break; fi
-  done
-  if [ "$on_time" -eq 0 ]; then
-    log "skipped: late run (scheduled $RUN_AT)"
-    exit 0
-  fi
+if [ -z "${RUN_AT// /}" ]; then
+  log "skipped: RUN_AT is empty"
+  exit 0
+fi
+now=$(date '+%s'); on_time=0
+for t in ${RUN_AT//,/ }; do
+  sched=$(date -j -f '%H:%M:%S' "$t:00" '+%s' 2>/dev/null) || continue
+  late=$(( now - sched ))
+  if [ "$late" -ge 0 ] && [ "$late" -le 900 ]; then on_time=1; break; fi
+done
+if [ "$on_time" -eq 0 ]; then
+  log "skipped: not a scheduled time (RUN_AT=$RUN_AT)"
+  exit 0
 fi
 
 if [ "$CAMERA" = "auto" ]; then
