@@ -5,7 +5,7 @@ CONF="${DOCK_CONFIG:-$HOME/.config/dock/config.env}"
 
 log() { echo "$(date '+%F %T') $*"; }
 
-env_par="$PAR_URL"; env_run="$RUN_AT"; env_cam="$CAMERA"; env_upd="$AUTO_UPDATE"
+env_par="$PAR_URL"; env_run="$RUN_AT"; env_cam="$CAMERA"; env_upd="$AUTO_UPDATE"; env_res="$RESOLUTION"
 if [ -f "$CONF" ]; then
   . "$CONF"
 fi
@@ -13,6 +13,7 @@ PAR_URL="${env_par:-$PAR_URL}"
 RUN_AT="${env_run:-$RUN_AT}"
 CAMERA="${env_cam:-${CAMERA:-0}}"
 AUTO_UPDATE="${env_upd:-${AUTO_UPDATE:-1}}"
+RESOLUTION="${env_res:-${RESOLUTION:-1920x1080}}"
 OCI_PREFIX="captures/"
 
 self_update() {
@@ -88,16 +89,16 @@ fi
 
 tmpdir="$(mktemp -d -t webcam)"
 trap 'rm -rf "$tmpdir"' EXIT
-tmp="$tmpdir/shot.jpg"
+tmp="$tmpdir/shot.png"
 
-if ! ffmpeg -loglevel error -f avfoundation -framerate 30 -pixel_format nv12 \
-       -i "$CAMERA" -ss 0.5 -frames:v 1 -y "$tmp" </dev/null; then
+if ! ffmpeg -loglevel error -f avfoundation -framerate 30 -pixel_format nv12 -video_size "$RESOLUTION" \
+       -i "$CAMERA" -ss 0.5 -frames:v 1 -update 1 -y "$tmp" </dev/null; then
   log "capture failed (camera busy or no permission)"
   exit 1
 fi
 
-object="${OCI_PREFIX}capture_$(date +%Y%m%d_%H%M%S)_$$.jpg"
-if curl -fs -o /dev/null --connect-timeout 10 --max-time 60 -T "$tmp" "${PAR_URL}${object}"; then
+object="${OCI_PREFIX}capture_$(date +%Y%m%d_%H%M%S)_$$.png"
+if curl -fs -o /dev/null -H "Content-Type: image/png" --connect-timeout 10 --max-time 60 -T "$tmp" "${PAR_URL}${object}"; then
   log "uploaded $object"
 else
   log "upload failed (dropped): network down or PAR expired"

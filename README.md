@@ -7,7 +7,8 @@ to **Oracle Cloud (OCI) Object Storage**. Nothing is kept on the Mac. It runs fr
 
 ## Features
 
-- One frame per run, captured with `ffmpeg`, after a 0.5 s delay so exposure can settle.
+- One landscape frame per run (1920×1080 by default), captured with `ffmpeg` after a 0.5 s delay so exposure can settle.
+- Saved as lossless PNG: no JPEG compression, so no quality is lost.
 - Uploads with a write-only Pre-Authenticated Request (PAR) URL. No OCI CLI or keys are needed.
 - Skips the capture when the lid is closed, because the camera is covered.
 - Skips late catch-up runs. If the Mac was asleep at the scheduled time, launchd
@@ -53,12 +54,19 @@ Settings are read from environment variables first, then from
 | `PAR_URL`     | OCI PAR URL ending in `/o/` (**required**, keep it private)| —       |
 | `RUN_AT`      | Scheduled times, e.g. `"08:00 23:00"`; set by `install.sh` | unset = never skip |
 | `CAMERA`      | avfoundation camera index                                  | `0`     |
+| `RESOLUTION`  | Capture size; must be a mode the camera supports (see below) | `1920x1080` |
 | `AUTO_UPDATE` | `1` = update before each run, `0` = off                   | `1`     |
 
 One-off example without a config file:
 
 ```bash
 PAR_URL='https://.../o/' AUTO_UPDATE=0 bin/webcam_shot.sh
+```
+
+To list the sizes your camera supports:
+
+```bash
+ffmpeg -f avfoundation -video_size 1x1 -i 0 2>&1 | grep '@'
 ```
 
 ### Creating the PAR URL
@@ -90,10 +98,10 @@ wake with `pmset`, which asks for your password. Then it puts the Mac to sleep. 
 ## Example log
 
 ```
-2026-12-08 17:58:43 uploaded captures/capture_20261208_175837_71998.jpg
-2026-12-08 18:00:49 uploaded captures/capture_20261208_180044_72865.jpg
+2026-12-08 17:58:43 uploaded captures/capture_20261208_175837_71998.png
+2026-12-08 18:00:49 uploaded captures/capture_20261208_180044_72865.png
 2026-12-08 22:59:58 updated 3f2a1c9 -> 8b41d07
-2026-12-08 23:00:05 uploaded captures/capture_20261208_230000_80211.jpg
+2026-12-08 23:00:05 uploaded captures/capture_20261208_230000_80211.png
 ```
 
 ## Layout
