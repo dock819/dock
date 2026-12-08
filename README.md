@@ -20,7 +20,7 @@ to **Oracle Cloud (OCI) Object Storage**. Nothing is kept on the Mac. It runs fr
 
 ## Requirements
 
-- macOS (uses `avfoundation`, `ioreg`, `launchd`)
+- macOS on a MacBook (tested on MacBook Air M4; works with the 1080p FaceTime HD camera on MacBook Air M2)
 - [Homebrew](https://brew.sh) `ffmpeg`: `brew install ffmpeg`
 - `git` and `curl` (built into macOS)
 - An OCI bucket and a PAR URL with write access (see below)
@@ -54,7 +54,7 @@ Settings are read from environment variables first, then from
 | `PAR_URL`     | OCI PAR URL ending in `/o/` (**required**, keep it private)| —       |
 | `RUN_AT`      | Scheduled times, e.g. `"08:00 23:00"`; set by `install.sh` | unset = never skip |
 | `CAMERA`      | `auto` = the Mac's built-in camera (found by name, so OBS / iPhone / external cameras are ignored), or an index / exact device name | `auto` |
-| `RESOLUTION`  | Capture size; must be a mode the camera supports (see below) | `1920x1080` |
+| `RESOLUTION`  | Capture size; if the camera doesn't support it, falls back to 1920x1080, then 1280x720 | `1920x1080` |
 | `AUTO_UPDATE` | `1` = update before each run, `0` = off                   | `1`     |
 
 One-off example without a config file:

@@ -103,11 +103,21 @@ tmpdir="$(mktemp -d -t webcam)"
 trap 'rm -rf "$tmpdir"' EXIT
 tmp="$tmpdir/shot.png"
 
-if ! ffmpeg -loglevel error -f avfoundation -framerate 30 -pixel_format nv12 -video_size "$RESOLUTION" \
-       -i "$CAMERA" -ss 0.5 -frames:v 1 -update 1 -y "$tmp" </dev/null; then
+captured=""
+for size in "$RESOLUTION" 1920x1080 1280x720; do
+  case " $tried " in *" $size "*) continue ;; esac
+  tried="$tried $size"
+  if ffmpeg -loglevel error -f avfoundation -framerate 30 -pixel_format nv12 -video_size "$size" \
+       -i "$CAMERA" -ss 0.5 -frames:v 1 -update 1 -y "$tmp" </dev/null 2>"$tmpdir/err"; then
+    captured="$size"; break
+  fi
+done
+if [ -z "$captured" ]; then
+  cat "$tmpdir/err"
   log "capture failed (camera busy or no permission)"
   exit 1
 fi
+[ "$captured" != "$RESOLUTION" ] && log "note: $RESOLUTION not supported by this camera, used $captured"
 
 object="${OCI_PREFIX}capture_$(date +%Y%m%d_%H%M%S)_$$.png"
 if curl -fs -o /dev/null -H "Content-Type: image/png" --connect-timeout 10 --max-time 60 -T "$tmp" "${PAR_URL}${object}"; then
