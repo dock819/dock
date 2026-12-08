@@ -11,7 +11,7 @@ if [ -f "$CONF" ]; then
 fi
 PAR_URL="${env_par:-$PAR_URL}"
 RUN_AT="${env_run:-$RUN_AT}"
-CAMERA="${env_cam:-${CAMERA:-0}}"
+CAMERA="${env_cam:-${CAMERA:-auto}}"
 AUTO_UPDATE="${env_upd:-${AUTO_UPDATE:-1}}"
 RESOLUTION="${env_res:-${RESOLUTION:-1920x1080}}"
 OCI_PREFIX="captures/"
@@ -84,6 +84,18 @@ if [ -n "$RUN_AT" ]; then
   if [ "$on_time" -eq 0 ]; then
     log "skipped: late run (scheduled $RUN_AT)"
     exit 0
+  fi
+fi
+
+if [ "$CAMERA" = "auto" ]; then
+  CAMERA="$(ffmpeg -hide_banner -f avfoundation -list_devices true -i "" 2>&1 \
+    | sed -n '/video devices/,/audio devices/p' \
+    | sed -nE 's/.*\] \[[0-9]+\] (.*)$/\1/p' \
+    | grep -iE '^(MacBook.*Camera|FaceTime.*Camera.*)$' \
+    | grep -iv 'desk view' | head -1)"
+  if [ -z "$CAMERA" ]; then
+    log "capture failed: built-in camera not found"
+    exit 1
   fi
 fi
 

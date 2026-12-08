@@ -53,7 +53,7 @@ Settings are read from environment variables first, then from
 |---------------|------------------------------------------------------------|---------|
 | `PAR_URL`     | OCI PAR URL ending in `/o/` (**required**, keep it private)| —       |
 | `RUN_AT`      | Scheduled times, e.g. `"08:00 23:00"`; set by `install.sh` | unset = never skip |
-| `CAMERA`      | avfoundation camera index                                  | `0`     |
+| `CAMERA`      | `auto` = the Mac's built-in camera (found by name, so OBS / iPhone / external cameras are ignored), or an index / exact device name | `auto` |
 | `RESOLUTION`  | Capture size; must be a mode the camera supports (see below) | `1920x1080` |
 | `AUTO_UPDATE` | `1` = update before each run, `0` = off                   | `1`     |
 
@@ -79,7 +79,7 @@ it ends in `/o/`.
 
 ```bash
 bin/webcam_shot.sh            # capture + upload once
-bin/webcam_shot.sh 1          # use camera index 1
+bin/webcam_shot.sh 1          # use camera index 1 instead of the built-in camera
 bin/webcam_shot.sh --update   # update to the newest version only
 bin/webcam_shot.sh --version  # show installed commit
 ./uninstall.sh                # remove the launchd job
