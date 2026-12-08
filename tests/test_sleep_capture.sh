@@ -1,12 +1,4 @@
 #!/bin/bash
-# TEST: prove the Mac wakes itself from sleep and captures with the screen off.
-# Run WITHOUT sudo (it will ask for your password once, for the wake schedule):
-#     tests/test_sleep_capture.sh [minutes_ahead]     (default 4)
-#
-# It creates a TEMPORARY launchd job (separate from your real 11pm one),
-# schedules a one-time wake, then sleeps the Mac. Leave the Mac alone until
-# after the fire time, then run the printed check commands.
-
 set -e
 MIN="${1:-4}"
 [ "$MIN" -ge 2 ] 2>/dev/null || { echo "Use at least 2 minutes: $0 4"; exit 1; }
@@ -20,7 +12,6 @@ LOG="$HOME/Library/Logs/webcam-cctv-TEST.log"
 FIRE_H=$(date -v+${MIN}M '+%H')
 FIRE_M=$(date -v+${MIN}M '+%M')
 FIRE_CLK="$FIRE_H:$FIRE_M:00"
-# Wake 20 seconds before the calendar fire so the system is up when it fires.
 FIRE_EPOCH=$(date -j -f '%H:%M:%S' "$FIRE_CLK" '+%s')
 WAKE_CLK=$(date -r $((FIRE_EPOCH - 20)) '+%m/%d/%y %H:%M:%S')
 

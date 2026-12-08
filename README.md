@@ -1,6 +1,6 @@
 # webcam-cctv
 
-A macOS tool that takes **one webcam photo per day** at a set time and uploads it
+A macOS tool that takes **a webcam photo at set times each day** (default 08:00 and 23:00) and uploads it
 to **Oracle Cloud (OCI) Object Storage**. Nothing is kept on the Mac. It runs from
 `launchd`, so no Terminal window needs to stay open. Before each run it
 **updates itself** to the newest version in this repository.
@@ -11,7 +11,7 @@ to **Oracle Cloud (OCI) Object Storage**. Nothing is kept on the Mac. It runs fr
 - Uploads with a write-only Pre-Authenticated Request (PAR) URL. No OCI CLI or keys are needed.
 - Skips the capture when the lid is closed, because the camera is covered.
 - Skips late catch-up runs. If the Mac was asleep at the scheduled time, launchd
-  runs the job when the Mac wakes. The script captures only within 15 minutes after `RUN_AT`.
+  runs the job when the Mac wakes. The script captures only within 15 minutes after one of the `RUN_AT` times.
 - **Self-update:** before each capture it runs `git fetch` and fast-forwards to the
   newest commit, then restarts with the new code. If it is offline or the update
   fails, it keeps the current version and carries on.
@@ -29,7 +29,8 @@ to **Oracle Cloud (OCI) Object Storage**. Nothing is kept on the Mac. It runs fr
 ```bash
 git clone https://github.com/chingchiehwang/webcam-cctv.git ~/webcam-cctv
 cd ~/webcam-cctv
-./install.sh 23:00            # daily time, HH:MM (default 23:00)
+./install.sh                  # daily at 08:00 and 23:00 (default)
+# ./install.sh 23:00          # or choose your own times: ./install.sh 07:30 12:00 22:00
 nano ~/.config/webcam-cctv/config.env   # set PAR_URL=...
 ```
 
@@ -50,7 +51,7 @@ Settings are read from environment variables first, then from
 | Variable      | Meaning                                                    | Default |
 |---------------|------------------------------------------------------------|---------|
 | `PAR_URL`     | OCI PAR URL ending in `/o/` (**required**, keep it private)| —       |
-| `RUN_AT`      | Scheduled time `HH:MM`; set by `install.sh`                 | unset = never skip |
+| `RUN_AT`      | Scheduled times, e.g. `"08:00 23:00"`; set by `install.sh` | unset = never skip |
 | `CAMERA`      | avfoundation camera index                                  | `0`     |
 | `AUTO_UPDATE` | `1` = update before each run, `0` = off                   | `1`     |
 
